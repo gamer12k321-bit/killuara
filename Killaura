@@ -1,0 +1,213 @@
+-- ÐŸÐ¾Ð»ÑƒÑ‡Ð°ÐµÐ¼ ÑÐµÑ€Ð²Ð¸ÑÑ‹ Ð¸ Ð¸Ð³Ñ€Ð¾ÐºÐ°
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+-- Ð¡Ð¾Ð·Ð´Ð°ÐµÐ¼ GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "KillAuraGUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+-- ÐžÑÐ½Ð¾Ð²Ð½Ð¾Ð¹ Ñ„Ñ€ÐµÐ¹Ð¼
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 200, 0, 120)
+MainFrame.Position = UDim2.new(0.5, -100, 0.5, -60)
+MainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+-- Ð—Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð¿Ð°Ð½ÐµÐ»Ð¸
+local TitleBar = Instance.new("Frame")
+TitleBar.Name = "TitleBar"
+TitleBar.Size = UDim2.new(1, 0, 0, 20)
+TitleBar.Position = UDim2.new(0, 0, 0, 0)
+TitleBar.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+TitleBar.BorderSizePixel = 0
+TitleBar.Parent = MainFrame
+
+-- Ð¢ÐµÐºÑÑ‚ Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²ÐºÐ°
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(0, 100, 1, 0)
+Title.Position = UDim2.new(0, 5, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "Kill Aura"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Font = Enum.Font.SourceSans
+Title.TextSize = 14
+Title.Parent = TitleBar
+
+-- ÐšÐ½Ð¾Ð¿ÐºÐ° Ð·Ð°ÐºÑ€Ñ‹Ñ‚Ð¸Ñ
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "CloseButton"
+CloseButton.Size = UDim2.new(0, 20, 1, 0)
+CloseButton.Position = UDim2.new(1, -20, 0, 0)
+CloseButton.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+CloseButton.BorderSizePixel = 0
+CloseButton.Text = "X"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.Font = Enum.Font.SourceSans
+CloseButton.TextSize = 14
+CloseButton.Parent = TitleBar
+
+-- ÐšÐ½Ð¾Ð¿ÐºÐ° Ð¼Ð¸Ð½Ð¸Ð¼Ð¸Ð·Ð°Ñ†Ð¸Ð¸
+local MinimizeButton = Instance.new("TextButton")
+MinimizeButton.Name = "MinimizeButton"
+MinimizeButton.Size = UDim2.new(0, 20, 1, 0)
+MinimizeButton.Position = UDim2.new(1, -40, 0, 0)
+MinimizeButton.BackgroundColor3 = Color3.fromRGB(200, 200, 50)
+MinimizeButton.BorderSizePixel = 0
+MinimizeButton.Text = "_"
+MinimizeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeButton.Font = Enum.Font.SourceSans
+MinimizeButton.TextSize = 14
+MinimizeButton.Parent = TitleBar
+
+-- Ð¤Ñ€ÐµÐ¹Ð¼ ÐºÐ¾Ð½Ñ‚ÐµÐ½Ñ‚Ð°
+local ContentFrame = Instance.new("Frame")
+ContentFrame.Name = "ContentFrame"
+ContentFrame.Size = UDim2.new(1, 0, 1, -20)
+ContentFrame.Position = UDim2.new(0, 0, 0, 20)
+ContentFrame.BackgroundTransparency = 1
+ContentFrame.Visible = true
+ContentFrame.Parent = MainFrame
+
+-- ÐšÐ½Ð¾Ð¿ÐºÐ° Kill Aura
+local KillAuraButton = Instance.new("TextButton")
+KillAuraButton.Name = "KillAuraButton"
+KillAuraButton.Size = UDim2.new(0.8, 0, 0, 30)
+KillAuraButton.Position = UDim2.new(0.1, 0, 0.2, 0)
+KillAuraButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+KillAuraButton.BorderSizePixel = 0
+KillAuraButton.Text = "Kill Aura"
+KillAuraButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+KillAuraButton.Font = Enum.Font.SourceSans
+KillAuraButton.TextSize = 14
+KillAuraButton.Parent = ContentFrame
+
+-- Ð›ÐµÐ¹Ð±Ð» Ð´Ð»Ñ Ð°Ñ‚Ñ€Ð¸Ð±ÑƒÑ†Ð¸Ð¸
+local CreditLabel = Instance.new("TextLabel")
+CreditLabel.Name = "CreditLabel"
+CreditLabel.Size = UDim2.new(0.8, 0, 0, 20)
+CreditLabel.Position = UDim2.new(0.1, 0, 0.6, 0)
+CreditLabel.BackgroundTransparency = 1
+CreditLabel.Text = "Created by You"
+CreditLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+CreditLabel.Font = Enum.Font.SourceSans
+CreditLabel.TextSize = 14
+CreditLabel.Parent = ContentFrame
+
+-- ÐŸÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ðµ Ð´Ð»Ñ Kill Aura
+local KillAuraEnabled = false
+local RangePart = nil
+local HeartbeatConnection = nil
+local Range = 50 -- Ð Ð°Ð´Ð¸ÑƒÑ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ñ (Ð² stud)
+
+-- ÐŸÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ð°Ñ Ð´Ð»Ñ Ð²Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ñ
+local BodyAngularVelocity = nil
+local SpinSpeed = 50 -- Ð¡ÐºÐ¾Ñ€Ð¾ÑÑ‚ÑŒ Ð²Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ñ (Ñ€Ð°Ð´/Ñ, Ð¼Ð¾Ð¶Ð½Ð¾ Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¸Ñ‚ÑŒ)
+
+-- Ð¤ÑƒÐ½ÐºÑ†Ð¸Ñ Ð·Ð°ÐºÑ€Ñ‹Ñ‚Ð¸Ñ GUI
+CloseButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Ð¤ÑƒÐ½ÐºÑ†Ð¸Ñ Ð¼Ð¸Ð½Ð¸Ð¼Ð¸Ð·Ð°Ñ†Ð¸Ð¸
+local Minimized = false
+local OriginalSize = MainFrame.Size
+MinimizeButton.MouseButton1Click:Connect(function()
+    Minimized = not Minimized
+    if Minimized then
+        MainFrame.Size = UDim2.new(OriginalSize.X.Scale, OriginalSize.X.Offset, 0, 20)
+        ContentFrame.Visible = false
+    else
+        MainFrame.Size = OriginalSize
+        ContentFrame.Visible = true
+    end
+end)
+
+-- Ð¤ÑƒÐ½ÐºÑ†Ð¸Ñ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ Kill Aura Ð¸ Ð²Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ñ
+local function EnableKillAura()
+    -- Ð¡Ð¾Ð·Ð´Ð°ÐµÐ¼ Ñ‡Ð°ÑÑ‚ÑŒ Ð´Ð»Ñ Ð²Ð¸Ð·ÑƒÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ð¸ Ñ€Ð°Ð´Ð¸ÑƒÑÐ°
+    RangePart = Instance.new("Part")
+    RangePart.Name = "KillAuraRange"
+    RangePart.Shape = Enum.PartType.Ball
+    RangePart.Size = Vector3.new(Range * 2, Range * 2, Range * 2)
+    RangePart.Anchored = true
+    RangePart.CanCollide = false
+    RangePart.Transparency = 0.9
+    RangePart.Material = Enum.Material.Neon
+    RangePart.Color = Color3.fromRGB(0, 255, 255)
+    RangePart.Parent = workspace
+
+    -- Ð”Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼ Ð²Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ðµ Ð¿ÐµÑ€ÑÐ¾Ð½Ð°Ð¶Ð°
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+        BodyAngularVelocity = Instance.new("BodyAngularVelocity")
+        BodyAngularVelocity.Name = "SpinVelocity"
+        BodyAngularVelocity.MaxTorque = Vector3.new(0, math.huge, 0) -- Ð’Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ðµ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð¿Ð¾ Ð¾ÑÐ¸ Y
+        BodyAngularVelocity.AngularVelocity = Vector3.new(0, SpinSpeed, 0) -- Ð¡ÐºÐ¾Ñ€Ð¾ÑÑ‚ÑŒ Ð²Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ñ
+        BodyAngularVelocity.Parent = LocalPlayer.Character.HumanoidRootPart
+    end
+
+    -- ÐžÐ±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¸ Ñ‡Ð°ÑÑ‚Ð¸ Ð¸ Ð°Ñ‚Ð°ÐºÐ°
+    HeartbeatConnection = RunService.Heartbeat:Connect(function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            -- ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸ÑŽ Ñ‡Ð°ÑÑ‚Ð¸
+            RangePart.Position = LocalPlayer.Character.HumanoidRootPart.Position
+
+            -- ÐÐ°Ñ…Ð¾Ð´Ð¸Ð¼ Ð¸Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚
+            local Tool = LocalPlayer.Character:FindFirstChildOfClass("Tool")
+            if Tool and Tool:FindFirstChild("Handle") then
+                -- ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÐµÐ¼ Ñ‡Ð°ÑÑ‚Ð¸ Ð² Ñ€Ð°Ð´Ð¸ÑƒÑÐµ
+                local PartsInRange = workspace:GetPartsInPart(RangePart)
+                for _, Part in ipairs(PartsInRange) do
+                    if Part.Parent and Part.Parent ~= LocalPlayer.Character and Part.Parent:FindFirstChildOfClass("Humanoid") then
+                        -- ÐÐºÑ‚Ð¸Ð²Ð¸Ñ€ÑƒÐµÐ¼ Ð¸Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚ Ð¸ ÑÐ¸Ð¼ÑƒÐ»Ð¸Ñ€ÑƒÐµÐ¼ ÐºÐ°ÑÐ°Ð½Ð¸Ðµ
+                        Tool:Activate()
+                        pcall(function()
+                            firetouchinterest(Tool.Handle, Part, 0)
+                            firetouchinterest(Tool.Handle, Part, 1)
+                        end)
+                    end
+                end
+            end
+        end
+    end)
+end
+
+-- Ð¤ÑƒÐ½ÐºÑ†Ð¸Ñ Ð¾Ñ‚ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ Kill Aura Ð¸ Ð²Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ñ
+local function DisableKillAura()
+    if HeartbeatConnection then
+        HeartbeatConnection:Disconnect()
+        HeartbeatConnection = nil
+    end
+    if RangePart then
+        RangePart:Destroy()
+        RangePart = nil
+    end
+    if BodyAngularVelocity then
+        BodyAngularVelocity:Destroy()
+        BodyAngularVelocity = nil
+    end
+end
+
+-- ÐžÐ±Ñ€Ð°Ð±Ð¾Ñ‚Ñ‡Ð¸Ðº ÐºÐ½Ð¾Ð¿ÐºÐ¸ Kill Aura
+KillAuraButton.MouseButton1Click:Connect(function()
+    KillAuraEnabled = not KillAuraEnabled
+    if KillAuraEnabled then
+        KillAuraButton.Text = "Kill Aura (ON)"
+        KillAuraButton.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        EnableKillAura()
+    else
+        KillAuraButton.Text = "Kill Aura"
+        KillAuraButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+        DisableKillAura()
+    end
+end)
